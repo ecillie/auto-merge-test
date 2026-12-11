@@ -13,8 +13,10 @@ jobs:
     steps:
       - name: Wait until mergeable, then merge
         env:
-          GH_TOKEN: ${{ secrets.GH_BOT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
+
+
           gh pr merge "$PR" --repo "$REPO" --merge

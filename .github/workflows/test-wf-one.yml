@@ -1,4 +1,4 @@
-name: Promote to main on ready for review
+name: Test workflow one (synchronize)
 
 on:
   pull_request:
@@ -13,7 +13,6 @@ jobs:
     steps:
       - name: no clue
         env:
-          GH_TOKEN: ${{ secrets.GH_BOT_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
         run: |
