@@ -1,0 +1,19 @@
+name: Test workflow one (synchronize)
+
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: no clue
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "Hello World"
